@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sonne">#FFC93C</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/sonne</item>
+        <item name="android:statusBarColor">@color/sonne</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#2F8A50</item>
+    </style>
+</resources>
