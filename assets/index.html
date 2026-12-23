@@ -142,7 +142,7 @@ button{cursor:pointer}
 <script>
 {
 const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),T=Math.PI*2;
-const VER={code:7,name:'Beta 1.6',news:'Das erste automatische Update hat geklappt. Neue Installationen kennen die Update Adresse jetzt von selbst.'};
+const VER={code:8,name:'Beta 1.7',news:'Upgrades gehen jetzt bis Stufe 11 oder 12. Jede Stufe kostet doppelt so viel wie die davor, die letzte 100.000 Wolle.'};
 const INK='#2b1a3d',DUR=60;
 const ZONES={nase:['Nase',30],kopf:['Kopf',20],ohr:['Ohr',15],bauch:['Bauch',10],bein:['Bein',5]};
 const fmt=n=>Math.round(n).toLocaleString('de-DE'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
@@ -159,7 +159,9 @@ const ITEMS={
 const UPS={kraft:['Harte Schläge',l=>'+'+l*10+' % auf jedes Körperteil',10,80],finger:['Fleißige Finger',l=>5+l*2+' Punkte extra pro Treffer',10,70],tempo:['Tempo Turbo',l=>'Multiplikator bis x'+(3+l*.3).toFixed(1).replace('.',','),10,100],
  krit:['Glückstreffer',l=>l*3+' % Crit Chance (dreifach)',8,120],huhn:['Hilfshuhn',l=>l?'Pickt alle 2 Sekunden für '+l*20+' Punkte':'Noch kein Huhn',10,150],bell:['Lange Glocke',l=>'Doppelte Punkte für '+(5+l)+' Sekunden',5,130],
  ziel:['Scharfes Auge',l=>'Zielscheibe bringt '+(100+l*60)+' Punkte',8,90],wolle:['Dicke Wolle',l=>'+'+l*15+' % Wolle pro Runde',10,100]};
-const up=k=>store.up[k]||0,cost=k=>Math.round(UPS[k][3]*Math.pow(1.5,up(k))/10)*10,upSum=()=>Object.keys(UPS).reduce((a,k)=>a+up(k),0);
+/* Jede Stufe kostet das Doppelte, die letzte Stufe genau MAXP */
+const MAXP=100000;for(const k in UPS)UPS[k][2]=Math.ceil(Math.log2(MAXP/UPS[k][3]))+1;
+const up=k=>store.up[k]||0,cost=k=>Math.min(MAXP,UPS[k][3]*Math.pow(2,up(k))),upSum=()=>Object.keys(UPS).reduce((a,k)=>a+up(k),0);
 const need=l=>Math.round(1500*Math.pow(l,1.5)/100)*100;
 const PLACE={wiese:['#ffc93c','#ffb52b','#ffdc78','#8fca5a','#4fae5c','#2f8a50','#256f40'],winter:['#bfe6f7','#a9daf0','#ecf9ff','#f4fbff','#d3e7f4','#4a80a8','#3b6c92'],strand:['#86dcee','#70cfe5','#fff0a8','#2b9fc6','#ffdf9a','#b0742f','#91602a'],abend:['#ff9d7a','#ff8968','#ffd28a','#a8577c','#7d3f70','#54295a','#40204a'],all:['#2a1f5c','#33276e','#4d3d98','#8f8bb0','#6f6a96','#4c4874','#3a375d']};
 const COL={weiss:['#dfd3ea','#fffdf6','#d6c8e2'],rosa:['#ee9bbd','#ffcadf','#ee9bbd'],blau:['#6fa5dd','#a9d3fb','#6fa5dd'],gold:['#dc9a18','#ffdb57','#dc9a18'],mint:['#6cc7a8','#b4f0da','#6cc7a8'],nacht:['#2f2542','#54456e','#7d6b9c']};
